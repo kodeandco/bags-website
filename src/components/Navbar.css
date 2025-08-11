@@ -1,0 +1,385 @@
+/* Navbar Styles - Elegant Bags Website */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95); /* Main navbar background */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  /* Adjusted padding-top to make space for the new top bar */
+  padding: calc(1rem + 6px) 0 1rem 0; /* Original 1rem padding + 6px for the top bar */
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+  position: relative; /* Crucial for positioning the absolute pseudo-elements */
+}
+
+/* Pseudo-element for the overall translucent background */
+.navbar::before {
+  content: '';
+   position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+  z-index: -1; /* Keep it behind everything */
+}
+
+/* NEW: Pseudo-element for the thin dark bar at the very top */
+.navbar::after {
+  content: '';
+  position: sticky;
+  top: 0; /* Position it at the very top edge of the navbar */
+  left: 0;
+  right: 0;
+  height: 6px; /* Adjust height as needed, 6px looks good based on image */
+  background-color: #5C405C; /* Dark brown/maroon color from your image */
+  z-index: 1; /* Ensure it's above the background gradient but below the main content */
+}
+
+/* Scrolled state */
+.navbar.scrolled {
+  /* Adjust scrolled padding-top for the bar */
+  padding: calc(0.75rem + 6px) 0 0.75rem 0; /* Maintain space for the top bar */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.navbar > div {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between; /* Pushes logo to left, links to right */
+  align-items: center; /* Vertically centers content */
+}
+
+/* Logo Styles */
+.navbar_logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  /* Remove absolute positioning to keep it in normal flow */
+}
+
+.navbar_logo a {
+  color: #2c2c2c;
+  text-decoration: none;
+  position: relative; /* Changed from absolute to relative */
+  background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.navbar_logo a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37, #ffd700);
+  border-radius: 1px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar_logo a:hover::after {
+  width: 100%;
+}
+
+/* Navigation Links */
+.navbar_links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.navbar_links li {
+  /* Remove absolute positioning to keep in normal flow */
+  position: relative;
+}
+
+.navbar_links a {
+  color: #4a4a4a;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 0.75rem 1rem;
+  border-radius: 25px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.navbar_links a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+  border-radius: 25px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar_links a:hover {
+  color: #d4af37;
+  transform: translateY(-1px);
+}
+
+.navbar_links a:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.navbar_links a:focus {
+  outline: none;
+  color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
+}
+
+/* Special styling for Cart and Sign In */
+.navbar_links li:nth-last-child(2) a, /* Cart */
+.navbar_links li:last-child a { /* Sign In */
+  font-weight: 600;
+}
+
+.navbar_links li:last-child a { /* Sign In button */
+  background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+  color: #1a1a1a;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+.navbar_links li:last-child a::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.navbar_links li:last-child a:hover {
+  color: #1a1a1a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+}
+
+/* Mobile Menu Toggle */
+.navbar_toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0.5rem;
+  gap: 4px;
+  background: none;
+  border: none;
+}
+
+.navbar_toggle span {
+  width: 25px;
+  height: 2px;
+  background: #2c2c2c;
+  transition: all 0.3s ease;
+  border-radius: 1px;
+}
+
+/* Mobile menu styles */
+.navbar_mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  padding: 1rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transform: translateY(-10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999;
+}
+
+.navbar_mobile-menu.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.navbar_mobile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.navbar_mobile-menu a {
+  display: block;
+  padding: 1rem;
+  color: #4a4a4a;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.navbar_mobile-menu a:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+}
+
+.navbar_mobile-menu li:last-child a {
+  background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+  color: #1a1a1a;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .navbar > div {
+    padding: 0 1.5rem;
+  }
+  
+  .navbar_links {
+    gap: 1.5rem;
+  }
+  
+  .navbar_links a {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .navbar_links li:last-child a {
+    padding: 0.6rem 1.2rem;
+  }
+  
+  /* Ensure padding for top bar is consistent in responsive views */
+  .navbar {
+    padding-top: calc(1rem + 6px);
+  }
+  .navbar.scrolled {
+    padding-top: calc(0.75rem + 6px);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar > div {
+    padding: 0 1rem;
+  }
+  
+  .navbar_logo {
+    font-size: 1.6rem;
+  }
+  
+  .navbar_links {
+    gap: 1rem;
+  }
+  
+  .navbar_links a {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+  }
+  
+  .navbar_links li:last-child a {
+    padding: 0.5rem 1rem;
+  }
+
+  /* Ensure padding for top bar is consistent in responsive views */
+  .navbar {
+    padding-top: calc(1rem + 6px);
+  }
+  .navbar.scrolled {
+    padding-top: calc(0.75rem + 6px);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar_links {
+    display: none; /* Hide desktop menu */
+  }
+  
+  .navbar_toggle {
+    display: flex; /* Show mobile toggle */
+  }
+
+  /* Ensure padding for top bar is consistent in responsive views */
+  .navbar {
+    padding-top: calc(1rem + 6px);
+  }
+  .navbar.scrolled {
+    padding-top: calc(0.75rem + 6px);
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .navbar > div {
+    padding: 0 0.75rem;
+  }
+  
+  .navbar_logo {
+    font-size: 1.4rem;
+  }
+  
+  .navbar_mobile-menu ul {
+    padding: 0 0.75rem;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar_links a,
+  .navbar_logo a::after,
+  .navbar_links a::before,
+  .navbar::after,
+  .navbar_mobile-menu {
+    transition: none;
+  }
+  
+  .navbar_links a:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .navbar {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+  }
+  
+  .navbar_logo a,
+  .navbar_links a {
+    color: #000000;
+  }
+  
+  .navbar_links li:last-child a {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  /* Ensure the new top bar is visible and high contrast */
+  .navbar::after {
+    background-color: #000000;
+  }
+}
